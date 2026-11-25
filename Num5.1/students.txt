@@ -1,0 +1,5 @@
+Ivanov Ivan Ivanovich 15.05.2015 140 35.0
+Petrov Petr Petrovich 20.06.2014 150 42.0
+Sidorov Sidor Sidorovich 10.12.2015 135 38.5
+Kozlov Kostya Kostyanovich 01.01.2016 110 25.0
+Smirnov Smirnov Smirnovich 12.08.2014 190 80.0
