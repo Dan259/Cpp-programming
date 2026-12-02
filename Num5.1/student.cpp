@@ -1,8 +1,5 @@
 #include "student.h"
 
-BirthDate::BirthDate() : day(1), month(1), year(1900) {}
-BirthDate::BirthDate(int d, int m, int y) : day(d), month(m), year(y) {}
-
 bool BirthDate::operator<(const BirthDate& other) const {
     if (year != other.year) return year < other.year;
     if (month != other.month) return month < other.month;

@@ -8,8 +8,8 @@ class BirthDate {
 public:
     int day, month, year;
 
-    BirthDate();
-    BirthDate(int d, int m, int y);
+    BirthDate() : day(1), month(1), year(1900) {}
+    BirthDate(int d, int m, int y) : day(d), month(m), year(y) {}
 
     bool operator<(const BirthDate& other) const;
     bool operator>(const BirthDate& other) const;
