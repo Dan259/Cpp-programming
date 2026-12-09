@@ -11,7 +11,6 @@ using namespace std;
 
 int main()
 {
-    // read the file names from the config file
     ifstream config("config.txt");
     vector<string> files;
     string name;
@@ -22,7 +21,6 @@ int main()
     }
     config.close();
 
-    // map: key is the ship ID, value is the set of its points
     map<int, set<ShipData>> ships;
 
     for (int i = 0; i < (int)files.size(); i++) {
@@ -47,14 +45,11 @@ int main()
             sd.time = (long long)yy * 100000000 + mm * 1000000 + dd * 10000 + hh * 100 + mi;
             sprintf(sd.dateTime, "%s %s", date, tim);
 
-            // insert() ignores a point if this ship already has
-            // a point from the same moment of time
             ships[id].insert(sd);
         }
         fin.close();
     }
 
-    // write the result to a file and print it to the console
     ofstream out("Task6_Part2_result.txt");
     for (map<int, set<ShipData>>::iterator it = ships.begin(); it != ships.end(); it++) {
         cout << "Ship " << it->first << endl;

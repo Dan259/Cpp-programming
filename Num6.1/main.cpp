@@ -1,8 +1,3 @@
-// Task 6 part 1
-// Reads ship trajectory data from files, puts it into a list
-// and finds which ships were only in the Japan Sea,
-// only in the Pacific Ocean, and which crossed between them.
-
 #include <iostream>
 #include <set>
 #include "ShipData.h"
