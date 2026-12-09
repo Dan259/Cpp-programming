@@ -1,0 +1,5 @@
+[11:59:00] Temp: 16C, Depth: 8m
+[12:00:00] Temp: 15.5C, Depth: 10m
+[12:00:30] Temp: 14.5C, Depth: 11m
+[12:01:00] Temp: 14C, Depth: 12.5m
+[12:02:00] Temp: 13C, Depth: 15m

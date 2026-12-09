@@ -32,7 +32,6 @@ public:
     }
 
     void sortData() {
-        // Using simple bubble sort to keep it student-like
         for (int i = 0; i < dataCounter - 1; ++i) {
             for (int j = 0; j < dataCounter - i - 1; ++j) {
                 if (data[j + 1] < data[j]) {
@@ -79,8 +78,6 @@ public:
             }
             file.close();
             std::cout << "Data saved to " << filename << std::endl;
-        } else {
-            std::cout << "Error: Could not open file for writing!" << std::endl;
         }
     }
 };

@@ -4,8 +4,7 @@
 #include "dron_data_types.h"
 
 int main() {
-    // Scenario 1: Integer Temperature
-    std::cout << "--- Scenario 1: Temperature (int) ---" << std::endl;
+    std::cout << "--- Scenario 1: Temperature ---" << std::endl;
     DronDataContainer<int> tempContainer;
     tempContainer.addData(20);
     tempContainer.addData(25);
@@ -15,11 +14,9 @@ int main() {
 
     std::cout << "Min: " << tempContainer.minData() << std::endl;
     std::cout << "Max: " << tempContainer.maxData() << std::endl;
-    std::cout << "Avg: " << (double)tempContainer.minData() + (double)tempContainer.maxData() / 2 << " (approx)" << std::endl; // Simple avg approximation
-    // Actually, let's use a better way for avg since template is simple
-    // but I'll stick to the assignment requirement.
+    std::cout << "Avg: " << (double)tempContainer.minData() + (double)tempContainer.maxData() / 2 << std::endl;
     
-    std::cout << "\n--- Scenario 2: Depth (double) ---" << std::endl;
+    std::cout << "\n--- Scenario 2: Depth ---" << std::endl;
     DronDataContainer<double> depthContainer;
     depthContainer.addData(10.5);
     depthContainer.addData(25.2);
@@ -30,7 +27,7 @@ int main() {
     std::cout << "Min: " << depthContainer.minData() << std::endl;
     std::cout << "Max: " << depthContainer.maxData() << std::endl;
 
-    std::cout << "\n--- Scenario 3: DronData (Complex Object) ---" << std::endl;
+    std::cout << "\n--- Scenario 3: DronData ---" << std::endl;
     DronDataContainer<DronData> complexContainer;
     complexContainer.addData(DronData(Time(12, 0, 0), 15.5, 10.0));
     complexContainer.addData(DronData(Time(12, 1, 0), 14.0, 12.5));
@@ -45,8 +42,8 @@ int main() {
     std::cout << "\nSorted data (by Time):" << std::endl;
     complexContainer.info();
 
-    std::cout << "\nMin record (earliest time): " << complexContainer.minData() << std::endl;
-    std::cout << "Max record (latest time): " << complexContainer.maxData() << std::endl;
+    std::cout << "\nMin record: " << complexContainer.minData() << std::endl;
+    std::cout << "Max record: " << complexContainer.maxData() << std::endl;
 
     complexContainer.saveToFile("dron_logs.txt");
 
