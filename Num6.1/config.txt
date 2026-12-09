@@ -1,0 +1,3 @@
+data/Task6_Part1_data_1.txt
+data/Task6_Part1_data_2.txt
+data/Task6_Part1_data_3.txt
