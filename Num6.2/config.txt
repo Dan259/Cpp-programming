@@ -1,0 +1,4 @@
+# list of trajectory data files
+data/Task6_Part2_data_1.txt
+data/Task6_Part2_data_2.txt
+data/Task6_Part2_data_3.txt
