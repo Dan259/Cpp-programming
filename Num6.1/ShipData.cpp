@@ -5,7 +5,6 @@
 
 using namespace std;
 
-// longitude that separates the Japan Sea from the Pacific Ocean
 const double BORDER = 140.96385;
 
 void ShipData::readConfig(string configPath)
@@ -15,7 +14,7 @@ void ShipData::readConfig(string configPath)
 
     while (getline(config, line))
     {
-        if (line != "")
+        if (!line.empty())
         {
             fileNames.push_back(line);
         }
@@ -24,10 +23,10 @@ void ShipData::readConfig(string configPath)
 
 void ShipData::loadAll(list<ShipRecord>& records)
 {
-    for (int i = 0; i < fileNames.size(); i++)
+    for (const string& fileName : fileNames)
     {
-        ifstream file(fileNames[i]);
-        cout << "Reading file: " << fileNames[i] << endl;
+        ifstream file(fileName);
+        cout << "Reading file: " << fileName << endl;
 
         string line;
         while (getline(file, line))
@@ -47,41 +46,39 @@ void ShipData::loadAll(list<ShipRecord>& records)
 void ShipData::classifyShips(list<ShipRecord>& records, set<int>& japanOnly,
                              set<int>& pacificOnly, set<int>& crossing)
 {
-    // ships that were in each sea (set has no duplicates)
+	
     set<int> seenInJapan;
     set<int> seenInPacific;
 
-    list<ShipRecord>::iterator it;
-    for (it = records.begin(); it != records.end(); it++)
+    for (const ShipRecord& rec : records)
     {
-        if (it->longitude < BORDER)
+        if (rec.longitude < BORDER)
         {
-            seenInJapan.insert(it->shipId);
+            seenInJapan.insert(rec.shipId);
         }
         else
         {
-            seenInPacific.insert(it->shipId);
+            seenInPacific.insert(rec.shipId);
         }
     }
 
-    // if a ship is in both sets, it crossed between the seas
-    for (it = seenInJapan.begin(); it != seenInJapan.end(); it++)
+    for (int id : seenInJapan)
     {
-        if (seenInPacific.count(*it) > 0)
+        if (seenInPacific.count(id) > 0)
         {
-            crossing.insert(*it);
+            crossing.insert(id);
         }
         else
         {
-            japanOnly.insert(*it);
+            japanOnly.insert(id);
         }
     }
 
-    for (it = seenInPacific.begin(); it != seenInPacific.end(); it++)
+    for (int id : seenInPacific)
     {
-        if (seenInJapan.count(*it) == 0)
+        if (seenInJapan.count(id) == 0)
         {
-            pacificOnly.insert(*it);
+            pacificOnly.insert(id);
         }
     }
 }
