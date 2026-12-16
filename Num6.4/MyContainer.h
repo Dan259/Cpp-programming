@@ -6,12 +6,8 @@
 
 using namespace std;
 
-// maximum number of elements in the container
 const int MAX_SIZE = 1000;
 
-// The distance between two objects is found with the minus operator,
-// so the type T must have operator- (for numbers it is the builtin one,
-// for ships it is ShipData::operator-).
 template <class T>
 float getDiff(T a, T b)
 {
@@ -21,16 +17,10 @@ float getDiff(T a, T b)
     return d;
 }
 
-// Container template with its own one direction iterator.
-// The iterator starts at the first element and then always takes the
-// nearest element that was not visited yet, so it builds a sequence
-// of "nearest neighbours". The numbers of the passed elements are kept
-// in the visited array of the container.
 template <class T>
 class MyContainer
 {
 public:
-    // iterator of the container
     class iterator
     {
     public:
@@ -47,8 +37,6 @@ public:
             return data[current];
         }
 
-        // marks the current element as passed and moves
-        // to the nearest element that is not passed yet
         iterator operator++()
         {
             visited[current] = 1;
@@ -64,7 +52,7 @@ public:
                     next = i;
                 }
             }
-            current = next;   // -1 means that the end of the sequence is reached
+            current = next;
             return *this;
         }
 
@@ -110,7 +98,6 @@ public:
         count--;
     }
 
-    // prints all elements of the container
     void info()
     {
         for (int i = 0; i < count; i++)
