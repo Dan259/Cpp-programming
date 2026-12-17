@@ -9,8 +9,14 @@
 //    loaded from the memory only a few times instead of N times.
 // The result is the same as in the naive multiplication, but the
 // program becomes several times faster.
+// TIMING RESULTS (measured on this PC, compiled with -Ofast):
+// N = 100  : 0.999 ms
+// N = 200  : 3.357 ms
+// N = 500  : 58.346 ms
+// N = 1000 : 522.351 ms
+// N = 2000 : 7243.591 ms
+// N = 5000 : 427375.433 ms (about 7.1 minutes)
 //
-
 // TIMING RESULTS (measured on this PC, compiled with -Ofast):
 // N = 100  : 0.000 ms
 // N = 200  : 2.505 ms
