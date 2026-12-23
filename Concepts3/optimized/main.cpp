@@ -1,5 +1,3 @@
-// Task 3, part 2: faster matrix multiplication (optimized version).
-// Two changes compared to the naive algorithm (part 1):
 // 1) The loop order is changed from i-j-k to i-k-j. Now the inner loop
 //    reads row k of matrix B and row i of matrix C one after another
 //    (sequential access in memory), and the row of C stays in the
@@ -24,12 +22,6 @@
 // N = 1000 : 239.793 ms
 // N = 2000 : 1912.926 ms
 // N = 5000 : 29357.145 ms (about 29 seconds)
-// These times are 1.3x - 14.6x smaller than the naive version (0.999 ms,
-// 3.357 ms, 58.346 ms, 522.351 ms, 7243.591 ms, 427375.433 ms).
-// For N = 100 the time is rounded to 0.000 ms: the multiplication
-// finishes faster than the timer resolution (about 0.5 ms).
-// The program first checks correctness: for small N it compares the
-// fast result with the naive result (prints OK for every check size).
 
 #include <iostream>
 #include <vector>
@@ -42,9 +34,8 @@
 using namespace std;
 using namespace chrono;
 
-const int BLOCK = 64; // size of the cache block
+const int BLOCK = 64;
 
-// Naive multiplication, used only to check the correctness
 void multiplyNaive(const vector<double>& A, const vector<double>& B,
                    vector<double>& C, int N)
 {
@@ -58,8 +49,6 @@ void multiplyNaive(const vector<double>& A, const vector<double>& B,
         }
 }
 
-// Faster multiplication C = A * B: blocked loops in i-k-j order.
-// C must be filled with zeros before the call.
 void multiplyFast(const vector<double>& A, const vector<double>& B,
                   vector<double>& C, int N)
 {
@@ -81,7 +70,6 @@ void multiplyFast(const vector<double>& A, const vector<double>& B,
             }
 }
 
-// Fills the matrix with random numbers from -10.00 to 10.00
 void fillRandom(vector<double>& X, int N)
 {
     for (int i = 0; i < N * N; i++)
@@ -90,12 +78,11 @@ void fillRandom(vector<double>& X, int N)
 
 int main()
 {
-    srand(42); // fixed seed, so every run uses the same matrices
+    srand(42);
 
     cout << "Faster matrix multiplication (C = A * B):" << endl;
     cout << endl;
 
-    // Correctness check: fast result vs naive result
     int checkSizes[4] = {50, 100, 200, 400};
     for (int s = 0; s < 4; s++)
     {
@@ -123,7 +110,6 @@ int main()
 
     cout << endl;
 
-    // Timing of the fast version
     int sizes[6] = {100, 200, 500, 1000, 2000, 5000};
     cout << fixed << setprecision(3);
 

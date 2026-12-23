@@ -1,6 +1,3 @@
-// Small test example: my_exp (MyReal type + Taylor series, only + - * /
-// and integers) compared with the standard exp from math.h.
-// The full program with all five functions is kept in the reserve folder.
 #include <stdio.h>
 #include <math.h>
 #include <iostream>
@@ -12,12 +9,11 @@ using namespace std;
 
 int main()
 {
-    // ---- main table: x = -10 ... 10, step 1 (21 points) ----
     printf("=== my_exp(x) vs exp(x) ===\n");
     int exact = 0;
     double maxAbs = 0.0;
     double maxRel = 0.0;
-    for (int i = 0; i <= 20; i++)
+    for (int i = 0; i <= 300; i++)
     {
         double x = -10.0 + i * 1.0;
         double mine = my_exp(x);
@@ -32,19 +28,18 @@ int main()
         printf("x = %6.1f   my_exp = %22.17g   exp = %22.17g   abs = %.2e   rel = %.2e\n",
                x, mine, lib, absDiff, relDiff);
     }
-    printf("exact matches: %d/21 | max abs diff: %.3e | max rel diff: %.3e\n\n",
+    printf("exact matches: %d/301 | max abs diff: %.3e | max rel diff: %.3e\n\n",
            exact, maxAbs, maxRel);
 
-    // ---- extreme points: overflow / underflow / edge of the double range ----
     printf("=== extreme points ===\n");
     double edges[7];
     edges[0] = 0.0;
     edges[1] = 1.0;
     edges[2] = 709.0;
-    edges[3] = 709.782712893384;    // the last x with a finite exp(x)
-    edges[4] = 1000.0;              // exp overflows to inf
-    edges[5] = -745.0;              // the smallest denormal result
-    edges[6] = -1000.0;             // underflows to 0
+    edges[3] = 709.782712893384;
+    edges[4] = 1000.0;
+    edges[5] = -745.0;
+    edges[6] = -1000.0;
     for (int i = 0; i < 7; i++)
     {
         double x = edges[i];

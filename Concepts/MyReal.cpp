@@ -1,8 +1,6 @@
-// Implementation of the MyReal extended-precision type.
-// Only + - * / and integer arithmetic are used.
 #include "MyReal.h"
 
-const double SPLIT = 134217729.0;              // 2^27 + 1 for Veltkamp split
+const double SPLIT = 134217729.0;
 const double DBL_MAX_VALUE = 1.7976931348623157e308;
 
 MyReal::MyReal()
@@ -73,13 +71,10 @@ MyReal MyReal::operator*(const MyReal &other) const
     double highProduct = hi * other.hi;
     if (highProduct > DBL_MAX_VALUE || highProduct < -DBL_MAX_VALUE)
     {
-        return MyReal(highProduct, 0.0);      // overflow: the result is +-inf
+        return MyReal(highProduct, 0.0);
     }
     if (highProduct > 1e308 || highProduct < -1e308)
     {
-        // Danger zone close to DBL_MAX: the split product high1*high2 could
-        // overflow even when highProduct itself is finite. Scale both operands
-        // by 2^-64, multiply, scale back by 2^128 (all steps are exact).
         MyReal smallFirst(hi * 5.421010862427522e-20, lo * 5.421010862427522e-20);
         MyReal smallOther(other.hi * 5.421010862427522e-20, other.lo * 5.421010862427522e-20);
         MyReal smallProduct = smallFirst * smallOther;
@@ -94,8 +89,6 @@ MyReal MyReal::operator*(const MyReal &other) const
 
 MyReal MyReal::operator/(const MyReal &other) const
 {
-    // guess is the plain double quotient; remainder is a - guess*b with the
-    // exact product error removed; one correction step gives ~106 bits.
     double guess = hi / other.hi;
     double guessProduct = guess * other.hi;
     double productError = twoProductError(guess, other.hi, guessProduct);
