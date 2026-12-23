@@ -1,8 +1,3 @@
-// Task 6 part 5: comparison of the speed of std::set and std::priority_queue.
-// Both containers play the same game with the same array of records:
-// add 10 elements, then remove 5, add 10, remove 5 and so on,
-// until the array is over and the container becomes empty.
-// The whole procedure is repeated several times and the time is measured.
 #include <iostream>
 #include <fstream>
 #include <vector>
@@ -14,14 +9,12 @@
 
 using namespace std;
 
-// number of records in the array and number of measurements
 const int COUNT = 10000;
 const int RUNS = 5;
-// how many elements are added and removed in one step of the game
+
 const int ADD_PART = 10;
 const int DEL_PART = 5;
 
-// makes record number n, all records are different from each other
 ItemData makeItem(int n)
 {
     ItemData item;
@@ -35,38 +28,30 @@ ItemData makeItem(int n)
     return item;
 }
 
-// plays the game with a set: insert(), then erase()
 void playWithSet(const vector<ItemData>& items)
 {
     set<ItemData> s;
     int i = 0;
     while (i < (int)items.size() || !s.empty()) {
-        // add the next elements of the array
         for (int k = 0; k < ADD_PART && i < (int)items.size(); k++) {
             s.insert(items[i]);
             i++;
         }
-        // remove the first elements of the set
         for (int k = 0; k < DEL_PART && !s.empty(); k++) {
             s.erase(s.begin());
         }
     }
 }
 
-// plays the same game with a priority queue: push(), then pop()
-// pop() takes the element with the biggest priority, this is the only
-// way to remove an element from a priority queue
 void playWithQueue(const vector<ItemData>& items)
 {
     priority_queue<ItemData> q;
     int i = 0;
     while (i < (int)items.size() || !q.empty()) {
-        // add the next elements of the array
         for (int k = 0; k < ADD_PART && i < (int)items.size(); k++) {
             q.push(items[i]);
             i++;
         }
-        // remove the elements with the biggest priority
         for (int k = 0; k < DEL_PART && !q.empty(); k++) {
             q.pop();
         }
@@ -75,7 +60,6 @@ void playWithQueue(const vector<ItemData>& items)
 
 int main()
 {
-    // the array of records is made once and is the same for both containers
     vector<ItemData> items;
     for (int n = 0; n < COUNT; n++) {
         items.push_back(makeItem(n));
@@ -94,12 +78,10 @@ int main()
     double sumSet = 0, sumQueue = 0;
 
     for (int r = 1; r <= RUNS; r++) {
-        // time of the game with the set
         clock_t start = clock();
         playWithSet(items);
         double tSet = (double)(clock() - start) * 1000.0 / CLOCKS_PER_SEC;
 
-        // time of the same game with the priority queue
         start = clock();
         playWithQueue(items);
         double tQueue = (double)(clock() - start) * 1000.0 / CLOCKS_PER_SEC;

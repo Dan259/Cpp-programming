@@ -3,7 +3,6 @@
 
 using namespace std;
 
-// weight coefficients of the potential formula
 const double A = 1.0;
 const double B = 0.001;
 
@@ -11,7 +10,7 @@ double getPotential(const vector<ShipData>& points, int number)
 {
     double sum = 0.0;
     for (int j = 0; j < (int)points.size(); j++) {
-        double r = points[number] - points[j];   // distance in meters
+        double r = points[number] - points[j];
         sum += exp(-B * r);
     }
     return A * sum;
