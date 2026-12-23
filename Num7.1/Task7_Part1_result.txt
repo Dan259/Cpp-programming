@@ -1,0 +1,13 @@
+Ships in the file: 1000
+a = 1, b = 0.001 1/m
+
+Threads: 1   time: 294.551 ms   ship with the biggest potential: id 352
+Threads: 5   time: 65.1522 ms   ship with the biggest potential: id 352
+Threads: 10   time: 38.9949 ms   ship with the biggest potential: id 352
+Threads: 20   time: 37.3165 ms   ship with the biggest potential: id 352
+
+The point with the biggest potential (center of the cluster):
+id = 352   lat = 36.9948   lon = 131.998
+Potential = 24.5452
+Coordinates on the map: 36.9948, 131.998
+Map: https://www.google.com/maps?q=36.9948,131.998
