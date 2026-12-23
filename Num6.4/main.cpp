@@ -1,7 +1,3 @@
-// Task 6 part 4: a template container with its own iterator.
-// The iterator walks the container by the "nearest neighbour" rule and
-// the distance between objects is found with the minus operator.
-// First the container is shown on numbers, then on the ship data.
 #include <iostream>
 #include <fstream>
 #include "MyContainer.h"
@@ -11,7 +7,6 @@ using namespace std;
 
 int main()
 {
-    // 1. demonstration on a built-in type (numbers)
     MyContainer<double> numbers;
     numbers.add(24.5);
     numbers.add(78.2);
@@ -28,13 +23,11 @@ int main()
     numbers.info();
     cout << endl;
 
-    // demonstration of the remove() function
     numbers.remove(2);
     cout << "After numbers.remove(2):" << endl;
     numbers.info();
     cout << endl;
 
-    // the iterator goes from the first element to the nearest one
     MyContainer<double>::iterator it = numbers.begin();
     MyContainer<double>::iterator stop = numbers.end();
     double prev = *it;
@@ -48,7 +41,6 @@ int main()
     }
     cout << endl;
 
-    // 2. demonstration on the ship data from the file
     ifstream fin("data/Task6_Part4_data.txt");
     MyContainer<ShipData> ships;
     ShipData s;
@@ -59,7 +51,6 @@ int main()
 
     cout << "Ships in the container: " << ships.getSize() << endl;
 
-    // the same walk over the ships, written to the console and to the file
     ofstream out("Task6_Part4_result.txt");
     out << "Nearest neighbour sequence of the ships:" << endl;
     MyContainer<ShipData>::iterator sit = ships.begin();
