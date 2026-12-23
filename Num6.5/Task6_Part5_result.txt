@@ -1,0 +1,13 @@
+Size of one record: 48 bytes
+Number of records: 10000
+Number of measurements: 5
+
+Measurement 1:  set = 4 ms,  priority_queue = 6 ms
+Measurement 2:  set = 3 ms,  priority_queue = 6 ms
+Measurement 3:  set = 3 ms,  priority_queue = 6 ms
+Measurement 4:  set = 3 ms,  priority_queue = 6 ms
+Measurement 5:  set = 3 ms,  priority_queue = 8 ms
+
+Average time of std::set: 3.2 ms
+Average time of priority_queue: 6.4 ms
+The set is faster, the priority queue is 2 times slower
